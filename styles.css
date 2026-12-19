@@ -183,6 +183,7 @@ legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; display: fle
 .loc-status { margin-left: 10px; color: var(--muted); font-size: .9rem; }
 .nav-cta { display: flex; gap: 8px; align-items: center; }
 .show-sm { display: none; }
+.brand .brand-icon { display: none; }
 .fields input { font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; }
 .fields input:focus { outline: none; border-color: var(--brand-2); }
 .book-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 720px; margin: 0 auto 24px; }
@@ -213,10 +214,14 @@ legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; display: fle
 }
 @media (max-width: 480px) {
   .steps { grid-template-columns: 1fr; }
-  .nav .btn-sm { padding: .45em .8em; font-size: .82rem; }
+  .nav .btn-sm { padding: .45em .7em; font-size: .78rem; white-space: nowrap; }
+  .nav-cta { gap: 6px; }
+  .nav-inner { gap: 8px; }
   .hide-sm { display: none; }
   .show-sm { display: inline; }
-  .brand img { height: 32px; }
+  .brand { flex-shrink: 0; }
+  .brand .brand-full { display: none; }
+  .brand .brand-icon { display: block; height: 36px; width: 36px; }
 }
 section, .result { scroll-margin-top: 72px; }
 .book-choice[hidden] { display: none; }
