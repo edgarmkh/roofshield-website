@@ -165,6 +165,7 @@ legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; display: fle
 .fields label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
 .fields .full { grid-column: 1 / -1; }
 .opt-label { font-weight: 400; color: var(--muted); }
+.fields input, .fields select, .fields textarea, .fields option { color: var(--ink); background-color: #fff; color-scheme: light; }
 .fields select, .fields textarea { font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; resize: vertical; }
 .fields select:focus, .fields textarea:focus { outline: none; border-color: var(--brand-2); }
 .loc-btn { margin-top: 14px; }

@@ -209,7 +209,7 @@
         slotBox.appendChild(lab);
       });
       slotStep.hidden = false;
-      document.getElementById("details-step").textContent = "4";
+      document.getElementById("details-step").textContent = "3";
     }
 
     daysEl.addEventListener("click", function (e) {
@@ -229,13 +229,15 @@
       if (!picked || !pickedSlot) { err.hidden = false; return; }
       var fd = new FormData(form);
       var msg = "Hi! I'd like to book a visit from your website.\n" +
-        "Visit: " + fd.get("visit") + "\n" +
+        "Visit: Free roof inspection\n" +
         "Date: " + nice(picked) + "\n" +
         "Time: " + pickedSlot +
         (fd.get("name") ? "\nName: " + fd.get("name") : "") +
+        (fd.get("phone") ? "\nPhone: " + fd.get("phone") : "") +
         (fd.get("area") ? "\nCommunity: " + fd.get("area") : "") +
         (fd.get("unit") ? "\nVilla / unit: " + fd.get("unit") : "") +
         (fd.get("home") ? "\nHome: " + fd.get("home") : "") +
+        (fd.get("ladder") ? "\nLadder to roof: " + fd.get("ladder") : "") +
         (locLink ? "\nLocation: " + locLink : "") +
         (fd.get("notes") ? "\nNotes: " + fd.get("notes") : "");
       window.open(waLink(msg), "_blank", "noopener");

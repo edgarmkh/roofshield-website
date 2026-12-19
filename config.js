@@ -68,8 +68,8 @@ window.SITE = {
   booking: {
     // Days that can be booked: 0 = Sunday, 5 = Friday, 6 = Saturday.
     days: [5, 6, 0],
-    // Time slots offered on each open day.
-    slots: ["9:00 AM", "11:00 AM", "2:00 PM", "4:00 PM"],
+    // Time slots offered on each open day (2 hours apart).
+    slots: ["9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM"],
     // How far ahead people can book, and how much notice you need.
     weeksAhead: 6,
     minNoticeDays: 1,

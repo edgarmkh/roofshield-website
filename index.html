@@ -194,15 +194,7 @@
 
       <form class="booking" id="booking" novalidate>
         <fieldset>
-          <legend><span class="step">1</span> What do you need?</legend>
-          <div class="options">
-            <label class="opt"><input type="radio" name="visit" value="Free roof inspection" checked><span>🔍 Free roof inspection</span></label>
-            <label class="opt"><input type="radio" name="visit" value="Start date for the work"><span>🛠️ Start date for the work</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span class="step">2</span> Choose a day</legend>
+          <legend><span class="step">1</span> Choose a day</legend>
           <div class="cal">
             <div class="cal-head">
               <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">‹</button>
@@ -215,21 +207,29 @@
         </fieldset>
 
         <fieldset id="slot-step" hidden>
-          <legend><span class="step">3</span> Choose a time</legend>
+          <legend><span class="step">2</span> Choose a time</legend>
           <div class="options slots" id="slot-options"></div>
         </fieldset>
 
         <fieldset>
-          <legend><span class="step" id="details-step">3</span> About you and your home</legend>
+          <legend><span class="step" id="details-step">2</span> About you and your home</legend>
           <div class="fields">
             <label>Name<input type="text" name="name" autocomplete="name" placeholder="Your name"></label>
-            <label>Community / area<input type="text" name="area" placeholder="e.g. Arabian Ranches 2"></label>
-            <label>Villa or unit number<input type="text" name="unit" placeholder="e.g. Villa 14, Street 3"></label>
+            <label>Phone number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="05X XXX XXXX"></label>
+            <label class="full">Community / area<input type="text" name="area" placeholder="e.g. Arabian Ranches 2"></label>
+            <label class="full">Villa or townhouse number<input type="text" name="unit" placeholder="e.g. Villa 14, Street 3"></label>
             <label>Type of home
               <select name="home">
                 <option value="">Choose…</option>
                 <option>Standalone villa</option>
                 <option>Townhouse</option>
+              </select>
+            </label>
+            <label>Is there a ladder to the roof?
+              <select name="ladder">
+                <option value="">Choose…</option>
+                <option>Yes</option>
+                <option>No</option>
               </select>
             </label>
             <label class="full"><span>Anything we should know? <span class="opt-label">(optional)</span></span>
