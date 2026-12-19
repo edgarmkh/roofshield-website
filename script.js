@@ -149,7 +149,10 @@
         if (!form.hidden) formH = form.offsetHeight;
         if (!formH) { form.hidden = false; formH = form.offsetHeight; form.hidden = true; }
         var f = embed.querySelector("iframe");
-        if (f) f.style.height = Math.max(formH - 44, 640) + "px";
+        if (!f) return;
+        // Phones: match the WhatsApp form so switching doesn't jump.
+        // Computers: keep the calendar compact (no empty space).
+        f.style.height = window.innerWidth > 860 ? "" : Math.max(formH - 44, 640) + "px";
       }
       window.addEventListener("resize", function () { formH = 0; sizePanels(); });
     }
