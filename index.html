@@ -65,9 +65,13 @@
     <nav class="nav-links">
       <a href="#packages">Packages</a>
       <a href="#estimate">Get a price</a>
+      <a href="#book">Book a visit</a>
       <a href="#story">Our story</a>
     </nav>
-    <a class="btn btn-wa btn-sm" data-wa="Hi! I'd like to ask about roof waterproofing." target="_blank" rel="noopener">WhatsApp us</a>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="#book"><span class="hide-sm">Book a free inspection</span><span class="show-sm">Book a visit</span></a>
+      <a class="btn btn-wa btn-sm" data-wa="Hi! I'd like to ask about roof waterproofing." target="_blank" rel="noopener"><span class="hide-sm">WhatsApp us</span><span class="show-sm">WhatsApp</span></a>
+    </div>
   </div>
 </header>
 
@@ -82,7 +86,7 @@
         <p class="lead">Roof Shield seals and waterproofs the roofs of villas and townhouses across Dubai, and fixes roof leaks for good. Clear per-meter pricing, honest advice, and a price estimate in 30 seconds.</p>
         <div class="hero-cta">
           <a href="#estimate" class="btn btn-primary">Get my price</a>
-          <a class="btn btn-ghost" data-wa="Hi! I'd like a roof inspection." target="_blank" rel="noopener">Book a free inspection</a>
+          <a class="btn btn-ghost" href="#book">Book a free inspection</a>
         </div>
         <ul class="trust">
           <li>From <strong data-price-min>115</strong> AED/m²</li>
@@ -126,7 +130,7 @@
     <div class="wrap">
       <p class="eyebrow center">Instant estimate</p>
       <h2 class="center">How much does roof waterproofing cost?</h2>
-      <p class="sub center">Three quick questions. No sign-up.</p>
+      <p class="sub center">Two quick questions. No sign-up.</p>
 
       <form class="estimator" id="estimator" novalidate>
         <fieldset>
@@ -138,22 +142,17 @@
         </fieldset>
 
         <fieldset>
-          <legend><span class="step">2</span> Number of floors</legend>
-          <div class="options">
-            <label class="opt"><input type="radio" name="floors" value="G+1" required><span>G+1</span></label>
-            <label class="opt"><input type="radio" name="floors" value="G+2"><span>G+2</span></label>
-            <label class="opt"><input type="radio" name="floors" value="G+3 or more"><span>G+3 or more</span></label>
+          <legend><span class="step">2</span> Approximate roof area</legend>
+          <div class="area">
+            <output class="area-value" id="area-value" for="area">120 m²</output>
+            <input type="range" id="area" name="area" min="50" max="500" step="5" value="120" aria-describedby="area-hint">
+            <div class="area-scale" aria-hidden="true"><span>50 m²</span><span>500 m²</span></div>
           </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span class="step">3</span> Approximate roof area</legend>
-          <div class="options" id="area-options"><!-- filled by script.js --></div>
-          <p class="hint">Not sure? A typical 3–4 bedroom townhouse roof is about 80–120 m², and a 5-bedroom villa about 150–250 m².</p>
+          <p class="hint" id="area-hint">Not sure? A typical 3–4 bedroom townhouse roof is about 80–120 m², and a 5-bedroom villa about 150–250 m².</p>
         </fieldset>
 
         <button type="submit" class="btn btn-primary btn-block">Show my prices</button>
-        <p class="form-error" id="form-error" role="alert" hidden>Please answer all three questions.</p>
+        <p class="form-error" id="form-error" role="alert" hidden>Please choose your type of home.</p>
       </form>
 
       <div class="result" id="result" hidden aria-live="polite">
@@ -164,18 +163,97 @@
         <div class="offer" id="offer">
           <div class="offer-badge"><span data-offer-pct>15</span>% OFF</div>
           <div class="offer-copy">
-            <strong>Message us within <span data-offer-min>15</span> minutes and get <span data-offer-pct>15</span>% off</strong>
-            <p>Valid when you confirm your booking on this chat. Your discount code is <code id="offer-code">----</code>.</p>
+            <strong>Book your free inspection within <span data-offer-min>15</span> minutes and get <span data-offer-pct>15</span>% off the final price</strong>
+            <p>Your discount code is <code id="offer-code">----</code>. Mention it when you book (WhatsApp bookings include it automatically).</p>
           </div>
           <div class="offer-timer" id="offer-timer" aria-label="Time left">15:00</div>
         </div>
 
         <div class="result-cta">
-          <a class="btn btn-wa btn-lg" id="wa-quote" target="_blank" rel="noopener">Claim my discount on WhatsApp</a>
-          <a class="btn btn-ghost" id="call-quote">Call us</a>
+          <a class="btn btn-primary btn-lg" href="#book" id="book-quote">Book my free inspection</a>
+          <a class="btn btn-wa" id="wa-quote" target="_blank" rel="noopener">Send my estimate on WhatsApp</a>
         </div>
-        <p class="fineprint">Estimate only. Final price confirmed after a free on-site inspection. Higher roofs (G+3 and above) may need extra access equipment.</p>
+        <p class="fineprint">Estimate only. Final price confirmed after a free on-site inspection.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" class="section">
+    <div class="wrap">
+      <p class="eyebrow center">Book a visit</p>
+      <h2 class="center">Pick a day for your <span class="hl">free</span> roof inspection.</h2>
+      <p class="sub center">We visit on Fridays, Saturdays and Sundays. How would you like to book?</p>
+
+      <div class="book-choice" id="book-choice" role="group" aria-label="How would you like to book?">
+        <button type="button" class="choice" data-mode="calendar" aria-pressed="false">
+          <span class="choice-icon" aria-hidden="true">📅</span>
+          <strong>Book on our calendar</strong>
+          <span>Pick a free slot and get an email confirmation straight away.</span>
+        </button>
+        <button type="button" class="choice choice-wa" data-mode="whatsapp" aria-pressed="false">
+          <span class="choice-icon" aria-hidden="true">💬</span>
+          <strong>Book on WhatsApp</strong>
+          <span>Pick a day and time, and we confirm with you on WhatsApp.</span>
+        </button>
+      </div>
+
+      <div class="booking-embed" id="booking-embed" hidden>
+        <p class="embed-alt">Calendar not loading? <a id="embed-link" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+      </div>
+
+      <form class="booking" id="booking" novalidate>
+        <fieldset>
+          <legend><span class="step">1</span> Choose a day</legend>
+          <div class="cal">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">‹</button>
+              <strong id="cal-title"></strong>
+              <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">›</button>
+            </div>
+            <div class="cal-grid cal-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            <div class="cal-grid" id="cal-days" role="group" aria-label="Available days"></div>
+          </div>
+        </fieldset>
+
+        <fieldset id="slot-step" hidden>
+          <legend><span class="step">2</span> Choose a time</legend>
+          <div class="options slots" id="slot-options"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step" id="details-step">2</span> About you and your home</legend>
+          <div class="fields">
+            <label>Name<input type="text" name="name" autocomplete="name" placeholder="Your name"></label>
+            <label>Phone number<input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="05X XXX XXXX"></label>
+            <label class="full">Community / area<input type="text" name="area" placeholder="e.g. Arabian Ranches 2"></label>
+            <label class="full">Villa or townhouse number<input type="text" name="unit" placeholder="e.g. Villa 14, Street 3"></label>
+            <label>Type of home
+              <select name="home">
+                <option value="">Choose…</option>
+                <option>Standalone villa</option>
+                <option>Townhouse</option>
+              </select>
+            </label>
+            <label>Is there a ladder to the roof?
+              <select name="ladder">
+                <option value="">Choose…</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </label>
+            <label class="full"><span>Anything we should know? <span class="opt-label">(optional)</span></span>
+              <textarea name="notes" rows="3" placeholder="e.g. leak in the master bedroom ceiling, roof about 120 m²"></textarea>
+            </label>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm loc-btn" id="loc-btn">📍 Add my location pin</button>
+          <span class="loc-status" id="loc-status" aria-live="polite"></span>
+        </fieldset>
+
+        <button type="submit" class="btn btn-wa btn-block">Request this slot on WhatsApp</button>
+        <p class="form-error" id="booking-error" role="alert" hidden>Please pick a day and a time.</p>
+        <p class="fineprint">Your slot is held once we confirm it on WhatsApp.</p>
+      </form>
     </div>
   </section>
 

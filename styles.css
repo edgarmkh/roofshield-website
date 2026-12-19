@@ -90,6 +90,17 @@ legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; display: fle
 .hint { color: var(--muted); font-size: .9rem; margin: 10px 0 0; }
 .form-error { color: #C0392B; font-weight: 600; text-align: center; margin: 12px 0 0; }
 
+/* Roof area slider */
+.area { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 16px 18px 10px; }
+.area-value { display: block; text-align: center; font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--brand); line-height: 1.1; margin-bottom: 8px; }
+#area { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--brand-2) var(--fill, 15%), var(--line) var(--fill, 15%)); outline: none; margin: 10px 0; }
+#area::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(11,59,92,.35); cursor: pointer; }
+#area::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(11,59,92,.35); cursor: pointer; }
+#area:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--brand); }
+.area-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; }
+.quote .q-warranty { color: var(--brand-2); font-weight: 700; font-size: .9rem; }
+.hl { color: var(--accent); background: var(--brand); padding: 0 .25em; border-radius: 8px; }
+
 /* Result */
 .result { max-width: 900px; margin: 34px auto 0; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); padding: 30px; animation: pop .35s ease; }
 @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -145,6 +156,49 @@ legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; display: fle
 .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 58px; height: 58px; border-radius: 50%; background: var(--wa); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 24px -6px rgba(0,0,0,.35); }
 .wa-float svg { width: 32px; height: 32px; }
 
+/* Booking */
+.booking { max-width: 720px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: 0 20px 50px -30px rgba(11,59,92,.35); }
+.booking .fineprint { margin-top: 10px; }
+.cal { border: 2px solid var(--line); border-radius: 12px; padding: 14px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cal-head strong { font-family: var(--font-head); font-size: 1.1rem; }
+.cal-nav { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--line); background: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--brand); }
+.cal-nav:disabled { opacity: .35; cursor: default; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-dow span { text-align: center; font-size: .78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; padding-bottom: 4px; }
+.cal-day { height: 46px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-weight: 600; color: #B5AC9C; cursor: default; }
+.cal-day.open { background: var(--teal-soft); color: var(--brand); cursor: pointer; border: 2px solid transparent; }
+.cal-day.open:hover { border-color: var(--brand-2); }
+.cal-day.picked { background: var(--brand-2); color: #fff; }
+.cal-day:focus-visible, .cal-nav:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.slots .opt { flex: 1 1 110px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fields label { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
+.fields .full { grid-column: 1 / -1; }
+.opt-label { font-weight: 400; color: var(--muted); }
+.fields input, .fields select, .fields textarea, .fields option { color: var(--ink); background-color: #fff; color-scheme: light; }
+.fields select, .fields textarea { font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; resize: vertical; }
+.fields select:focus, .fields textarea:focus { outline: none; border-color: var(--brand-2); }
+.loc-btn { margin-top: 14px; }
+.loc-status { margin-left: 10px; color: var(--muted); font-size: .9rem; }
+.nav-cta { display: flex; gap: 8px; align-items: center; }
+.show-sm { display: none; }
+.fields input { font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; }
+.fields input:focus { outline: none; border-color: var(--brand-2); }
+.book-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 720px; margin: 0 auto 24px; }
+.choice { font: inherit; text-align: left; cursor: pointer; background: #fff; color: var(--ink); border: 2px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 4px; transition: border-color .15s, transform .15s; }
+.choice:hover { transform: translateY(-1px); border-color: var(--brand-2); }
+.choice:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choice strong { font-family: var(--font-head); font-size: 1.15rem; }
+.choice span:last-child { color: var(--muted); font-size: .95rem; }
+.choice-icon { font-size: 1.6rem; }
+.choice[aria-pressed=true] { border-color: var(--brand-2); background: var(--teal-soft); }
+.choice-wa[aria-pressed=true] { border-color: var(--wa); background: #E3F4EA; }
+.embed-alt { text-align: center; color: var(--muted); font-size: .9rem; margin: 0; padding: 10px; }
+.booking-embed { max-width: 900px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.booking-embed iframe { display: block; width: 100%; height: 720px; border: 0; }
+@media (max-width: 860px) { .booking { padding: 22px 18px; } .fields, .book-choice { grid-template-columns: 1fr; } .cal { padding: 10px; } .cal-grid { gap: 4px; } .cal-day { height: 40px; } }
+
 /* Mobile */
 @media (max-width: 860px) {
   .nav-links { display: none; }
@@ -160,5 +214,9 @@ legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; display: fle
 @media (max-width: 480px) {
   .steps { grid-template-columns: 1fr; }
   .nav .btn-sm { padding: .45em .8em; font-size: .82rem; }
+  .hide-sm { display: none; }
+  .show-sm { display: inline; }
+  .brand img { height: 32px; }
 }
 section, .result { scroll-margin-top: 72px; }
+.book-choice[hidden] { display: none; }
