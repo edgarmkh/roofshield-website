@@ -188,9 +188,24 @@
     <div class="wrap">
       <p class="eyebrow center">Book a visit</p>
       <h2 class="center">Pick a day for your roof inspection.</h2>
-      <p class="sub center">We visit on Fridays, Saturdays and Sundays. Choose a free slot and we'll confirm on WhatsApp.</p>
+      <p class="sub center">We visit on Fridays, Saturdays and Sundays. How would you like to book?</p>
 
-      <div class="booking-embed" id="booking-embed" hidden></div>
+      <div class="book-choice" id="book-choice" role="group" aria-label="How would you like to book?">
+        <button type="button" class="choice" data-mode="calendar" aria-pressed="false">
+          <span class="choice-icon" aria-hidden="true">📅</span>
+          <strong>Book on our calendar</strong>
+          <span>Pick a free slot and get an email confirmation straight away.</span>
+        </button>
+        <button type="button" class="choice choice-wa" data-mode="whatsapp" aria-pressed="false">
+          <span class="choice-icon" aria-hidden="true">💬</span>
+          <strong>Book on WhatsApp</strong>
+          <span>Pick a day and time, and we confirm with you on WhatsApp.</span>
+        </button>
+      </div>
+
+      <div class="booking-embed" id="booking-embed" hidden>
+        <p class="embed-alt">Calendar not loading? <a id="embed-link" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+      </div>
 
       <form class="booking" id="booking" novalidate>
         <fieldset>

@@ -81,9 +81,10 @@ window.SITE = {
     blockedSlots: {
       // "2027-01-03": ["9:00 AM", "11:00 AM"],
     },
-    // Optional: paste a Google Calendar booking page link here to show it
-    // instead of the built-in calendar (bookings then sync with your calendar).
-    googleBookingUrl: ""
+    // Google Calendar booking page (admin@roofshield.ae). When set, visitors
+    // choose "Book on our calendar" or "Book on WhatsApp". Leave "" to show
+    // only the WhatsApp booking form.
+    googleBookingUrl: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0hqo98v7SnFi8rkB1XyDEJDAUu83-9_oXm04OKjpJFzaI8OvdF0msD6XCd1XSHsmOWjK_yZdbj"
   },
 
   // Limited-time offer shown after the estimate.

@@ -174,9 +174,19 @@ legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; display: fle
 .show-sm { display: none; }
 .fields input { font: inherit; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; }
 .fields input:focus { outline: none; border-color: var(--brand-2); }
+.book-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 720px; margin: 0 auto 24px; }
+.choice { font: inherit; text-align: left; cursor: pointer; background: #fff; color: var(--ink); border: 2px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 4px; transition: border-color .15s, transform .15s; }
+.choice:hover { transform: translateY(-1px); border-color: var(--brand-2); }
+.choice:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.choice strong { font-family: var(--font-head); font-size: 1.15rem; }
+.choice span:last-child { color: var(--muted); font-size: .95rem; }
+.choice-icon { font-size: 1.6rem; }
+.choice[aria-pressed=true] { border-color: var(--brand-2); background: var(--teal-soft); }
+.choice-wa[aria-pressed=true] { border-color: var(--wa); background: #E3F4EA; }
+.embed-alt { text-align: center; color: var(--muted); font-size: .9rem; margin: 0; padding: 10px; }
 .booking-embed { max-width: 900px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .booking-embed iframe { display: block; width: 100%; height: 720px; border: 0; }
-@media (max-width: 860px) { .booking { padding: 22px 18px; } .fields { grid-template-columns: 1fr; } .cal { padding: 10px; } .cal-grid { gap: 4px; } .cal-day { height: 40px; } }
+@media (max-width: 860px) { .booking { padding: 22px 18px; } .fields, .book-choice { grid-template-columns: 1fr; } .cal { padding: 10px; } .cal-grid { gap: 4px; } .cal-day { height: 40px; } }
 
 /* Mobile */
 @media (max-width: 860px) {
@@ -198,3 +208,4 @@ legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; display: fle
   .brand img { height: 32px; }
 }
 section, .result { scroll-margin-top: 72px; }
+.book-choice[hidden] { display: none; }

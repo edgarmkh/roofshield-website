@@ -124,16 +124,29 @@
     var form = document.getElementById("booking");
     if (!B || !form) return;
 
-    if (B.googleBookingUrl) {
-      var embed = document.getElementById("booking-embed");
-      var frame = document.createElement("iframe");
-      frame.src = B.googleBookingUrl;
-      frame.title = "Book a visit";
-      frame.loading = "lazy";
-      embed.appendChild(frame);
-      embed.hidden = false;
+    var embed = document.getElementById("booking-embed");
+    var choice = document.getElementById("book-choice");
+    if (!B.googleBookingUrl) {
+      // No calendar link yet: skip the choice and show the WhatsApp booking form.
+      choice.hidden = true;
+    } else {
       form.hidden = true;
-      return;
+      document.getElementById("embed-link").href = B.googleBookingUrl;
+      choice.addEventListener("click", function (e) {
+        var btn = e.target.closest(".choice");
+        if (!btn) return;
+        var mode = btn.getAttribute("data-mode");
+        choice.querySelectorAll(".choice").forEach(function (c) { c.setAttribute("aria-pressed", c === btn); });
+        if (mode === "calendar" && !embed.querySelector("iframe")) {
+          var frame = document.createElement("iframe");
+          frame.src = B.googleBookingUrl + (B.googleBookingUrl.indexOf("?") === -1 ? "?gv=true" : "&gv=true");
+          frame.title = "Book a free roof inspection";
+          embed.insertBefore(frame, embed.firstChild);
+        }
+        embed.hidden = mode !== "calendar";
+        form.hidden = mode !== "whatsapp";
+        (mode === "calendar" ? embed : form).scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     }
 
     var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
