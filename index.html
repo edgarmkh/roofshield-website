@@ -68,7 +68,10 @@
       <a href="#book">Book a visit</a>
       <a href="#story">Our story</a>
     </nav>
-    <a class="btn btn-wa btn-sm" data-wa="Hi! I'd like to ask about roof waterproofing." target="_blank" rel="noopener">WhatsApp us</a>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="#book"><span class="hide-sm">Book a free inspection</span><span class="show-sm">Book a visit</span></a>
+      <a class="btn btn-wa btn-sm" data-wa="Hi! I'd like to ask about roof waterproofing." target="_blank" rel="noopener"><span class="hide-sm">WhatsApp us</span><span class="show-sm">WhatsApp</span></a>
+    </div>
   </div>
 </header>
 
@@ -217,11 +220,24 @@
         </fieldset>
 
         <fieldset>
-          <legend><span class="step" id="details-step">3</span> Your details</legend>
+          <legend><span class="step" id="details-step">3</span> About you and your home</legend>
           <div class="fields">
             <label>Name<input type="text" name="name" autocomplete="name" placeholder="Your name"></label>
             <label>Community / area<input type="text" name="area" placeholder="e.g. Arabian Ranches 2"></label>
+            <label>Villa or unit number<input type="text" name="unit" placeholder="e.g. Villa 14, Street 3"></label>
+            <label>Type of home
+              <select name="home">
+                <option value="">Choose…</option>
+                <option>Standalone villa</option>
+                <option>Townhouse</option>
+              </select>
+            </label>
+            <label class="full"><span>Anything we should know? <span class="opt-label">(optional)</span></span>
+              <textarea name="notes" rows="3" placeholder="e.g. leak in the master bedroom ceiling, roof about 120 m²"></textarea>
+            </label>
           </div>
+          <button type="button" class="btn btn-ghost btn-sm loc-btn" id="loc-btn">📍 Add my location pin</button>
+          <span class="loc-status" id="loc-status" aria-live="polite"></span>
         </fieldset>
 
         <button type="submit" class="btn btn-wa btn-block">Request this slot on WhatsApp</button>

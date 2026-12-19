@@ -233,8 +233,27 @@
         "Date: " + nice(picked) + "\n" +
         "Time: " + pickedSlot +
         (fd.get("name") ? "\nName: " + fd.get("name") : "") +
-        (fd.get("area") ? "\nArea: " + fd.get("area") : "");
+        (fd.get("area") ? "\nCommunity: " + fd.get("area") : "") +
+        (fd.get("unit") ? "\nVilla / unit: " + fd.get("unit") : "") +
+        (fd.get("home") ? "\nHome: " + fd.get("home") : "") +
+        (locLink ? "\nLocation: " + locLink : "") +
+        (fd.get("notes") ? "\nNotes: " + fd.get("notes") : "");
       window.open(waLink(msg), "_blank", "noopener");
+    });
+
+    // Optional location pin
+    var locLink = "";
+    var locBtn = document.getElementById("loc-btn");
+    var locStatus = document.getElementById("loc-status");
+    if (!navigator.geolocation) locBtn.hidden = true;
+    locBtn.addEventListener("click", function () {
+      locStatus.textContent = "Finding you…";
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        locLink = "https://maps.google.com/?q=" + pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6);
+        locStatus.textContent = "✓ Location added";
+      }, function () {
+        locStatus.textContent = "Couldn't get your location. You can share it on WhatsApp instead.";
+      }, { enableHighAccuracy: true, timeout: 10000 });
     });
 
     render();
