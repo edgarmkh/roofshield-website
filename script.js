@@ -62,12 +62,12 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var fd = new FormData(form);
-    var type = fd.get("type"), floors = fd.get("floors"), area = +fd.get("area");
-    if (!type || !floors) { err.hidden = false; return; }
+    var type = fd.get("type"), area = +fd.get("area");
+    if (!type) { err.hidden = false; return; }
     err.hidden = true;
 
     var off = 1 - S.offer.discountPercent / 100;
-    document.getElementById("result-summary").textContent = type + " · " + floors + " · " + area + " m²";
+    document.getElementById("result-summary").textContent = type + " · " + area + " m²";
 
     var grid = document.getElementById("result-grid");
     grid.innerHTML = "";
@@ -105,11 +105,11 @@
 
     var msg =
       "Hi! I used the estimator on your website.\n" +
-      "Home: " + type + "\nFloors: " + floors + "\nRoof area: " + area + " m²\n\n" +
+      "Home: " + type + "\nRoof area: " + area + " m²\n\n" +
       "Estimate:\n" + lines.join("\n") + "\n\n" +
       "Discount code: " + code + " (" + S.offer.discountPercent + "% off). I'd like to book an inspection.";
     document.getElementById("wa-quote").href = waLink(msg);
-    window.ROOF_OFFER = { code: code, deadline: deadline, summary: type + ", " + floors + ", " + area + " m²" };
+    window.ROOF_OFFER = { code: code, deadline: deadline, summary: type + ", " + area + " m²" };
 
     result.hidden = false;
     result.scrollIntoView({ behavior: "smooth", block: "start" });

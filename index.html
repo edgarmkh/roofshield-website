@@ -130,7 +130,7 @@
     <div class="wrap">
       <p class="eyebrow center">Instant estimate</p>
       <h2 class="center">How much does roof waterproofing cost?</h2>
-      <p class="sub center">Three quick questions. No sign-up.</p>
+      <p class="sub center">Two quick questions. No sign-up.</p>
 
       <form class="estimator" id="estimator" novalidate>
         <fieldset>
@@ -142,16 +142,7 @@
         </fieldset>
 
         <fieldset>
-          <legend><span class="step">2</span> Number of floors</legend>
-          <div class="options">
-            <label class="opt"><input type="radio" name="floors" value="G+1" required><span>G+1</span></label>
-            <label class="opt"><input type="radio" name="floors" value="G+2"><span>G+2</span></label>
-            <label class="opt"><input type="radio" name="floors" value="G+3 or more"><span>G+3 or more</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span class="step">3</span> Approximate roof area</legend>
+          <legend><span class="step">2</span> Approximate roof area</legend>
           <div class="area">
             <output class="area-value" id="area-value" for="area">120 m²</output>
             <input type="range" id="area" name="area" min="50" max="500" step="5" value="120" aria-describedby="area-hint">
@@ -161,7 +152,7 @@
         </fieldset>
 
         <button type="submit" class="btn btn-primary btn-block">Show my prices</button>
-        <p class="form-error" id="form-error" role="alert" hidden>Please choose your type of home and number of floors.</p>
+        <p class="form-error" id="form-error" role="alert" hidden>Please choose your type of home.</p>
       </form>
 
       <div class="result" id="result" hidden aria-live="polite">
@@ -182,7 +173,7 @@
           <a class="btn btn-primary btn-lg" href="#book" id="book-quote">Book my free inspection</a>
           <a class="btn btn-wa" id="wa-quote" target="_blank" rel="noopener">Send my estimate on WhatsApp</a>
         </div>
-        <p class="fineprint">Estimate only. Final price confirmed after a free on-site inspection. Higher roofs (G+3 and above) may need extra access equipment.</p>
+        <p class="fineprint">Estimate only. Final price confirmed after a free on-site inspection.</p>
       </div>
     </div>
   </section>
