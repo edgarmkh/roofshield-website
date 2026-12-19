@@ -63,6 +63,29 @@ window.SITE = {
     { label: "Over 200 m²",   min: 200, max: null }
   ],
 
+  // Booking calendar ("Book a visit" section).
+  // Edgar controls the dates here. Only the days listed in "days" can be booked.
+  booking: {
+    // Days that can be booked: 0 = Sunday, 5 = Friday, 6 = Saturday.
+    days: [5, 6, 0],
+    // Time slots offered on each open day.
+    slots: ["9:00 AM", "11:00 AM", "2:00 PM", "4:00 PM"],
+    // How far ahead people can book, and how much notice you need.
+    weeksAhead: 6,
+    minNoticeDays: 1,
+    // Close a whole day: add its date as "YYYY-MM-DD".
+    blockedDates: [
+      // "2027-01-02",
+    ],
+    // Close single slots on a day that stays open.
+    blockedSlots: {
+      // "2027-01-03": ["9:00 AM", "11:00 AM"],
+    },
+    // Optional: paste a Google Calendar booking page link here to show it
+    // instead of the built-in calendar (bookings then sync with your calendar).
+    googleBookingUrl: ""
+  },
+
   // Limited-time offer shown after the estimate.
   offer: {
     discountPercent: 15,

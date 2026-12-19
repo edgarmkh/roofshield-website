@@ -118,4 +118,125 @@
     result.hidden = false;
     result.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  // ---- Booking calendar ----
+  (function () {
+    var B = S.booking;
+    var form = document.getElementById("booking");
+    if (!B || !form) return;
+
+    if (B.googleBookingUrl) {
+      var embed = document.getElementById("booking-embed");
+      var frame = document.createElement("iframe");
+      frame.src = B.googleBookingUrl;
+      frame.title = "Book a visit";
+      frame.loading = "lazy";
+      embed.appendChild(frame);
+      embed.hidden = false;
+      form.hidden = true;
+      return;
+    }
+
+    var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var iso = function (d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+    var nice = function (d) { return DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); };
+
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var first = new Date(today); first.setDate(first.getDate() + (B.minNoticeDays || 0));
+    var last = new Date(today); last.setDate(last.getDate() + (B.weeksAhead || 6) * 7);
+    var blocked = B.blockedDates || [];
+    var blockedSlots = B.blockedSlots || {};
+
+    function freeSlots(d) {
+      var taken = blockedSlots[iso(d)] || [];
+      return B.slots.filter(function (s) { return taken.indexOf(s) === -1; });
+    }
+    function isOpen(d) {
+      return d >= first && d <= last && B.days.indexOf(d.getDay()) !== -1 &&
+        blocked.indexOf(iso(d)) === -1 && freeSlots(d).length > 0;
+    }
+
+    // Start on the month of the first open day.
+    var probe = new Date(first);
+    while (probe <= last && !isOpen(probe)) probe.setDate(probe.getDate() + 1);
+    var view = new Date(probe <= last ? probe : first); view.setDate(1);
+    var picked = null, pickedSlot = null;
+
+    var daysEl = document.getElementById("cal-days");
+    var titleEl = document.getElementById("cal-title");
+    var prevBtn = document.getElementById("cal-prev");
+    var nextBtn = document.getElementById("cal-next");
+    var slotStep = document.getElementById("slot-step");
+    var slotBox = document.getElementById("slot-options");
+    var err = document.getElementById("booking-error");
+
+    function render() {
+      titleEl.textContent = MONTHS[view.getMonth()] + " " + view.getFullYear();
+      var minView = new Date(first.getFullYear(), first.getMonth(), 1);
+      var maxView = new Date(last.getFullYear(), last.getMonth(), 1);
+      prevBtn.disabled = view <= minView;
+      nextBtn.disabled = view >= maxView;
+
+      daysEl.innerHTML = "";
+      var lead = (view.getDay() + 6) % 7; // Monday first
+      for (var i = 0; i < lead; i++) daysEl.appendChild(document.createElement("span"));
+      var d = new Date(view);
+      while (d.getMonth() === view.getMonth()) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cal-day";
+        b.textContent = d.getDate();
+        var open = isOpen(d);
+        b.disabled = !open;
+        if (open) b.classList.add("open");
+        if (picked && iso(d) === iso(picked)) { b.classList.add("picked"); b.setAttribute("aria-pressed", "true"); }
+        b.setAttribute("aria-label", nice(d) + (open ? "" : ", not available"));
+        b.dataset.date = iso(d);
+        daysEl.appendChild(b);
+        d.setDate(d.getDate() + 1);
+      }
+    }
+
+    function renderSlots() {
+      slotBox.innerHTML = "";
+      freeSlots(picked).forEach(function (s) {
+        var lab = document.createElement("label");
+        lab.className = "opt";
+        lab.innerHTML = '<input type="radio" name="slot"><span></span>';
+        lab.querySelector("input").value = s;
+        lab.querySelector("span").textContent = s;
+        slotBox.appendChild(lab);
+      });
+      slotStep.hidden = false;
+      document.getElementById("details-step").textContent = "4";
+    }
+
+    daysEl.addEventListener("click", function (e) {
+      var b = e.target.closest(".cal-day.open");
+      if (!b) return;
+      var p = b.dataset.date.split("-");
+      picked = new Date(+p[0], +p[1] - 1, +p[2]);
+      pickedSlot = null;
+      render(); renderSlots(); err.hidden = true;
+    });
+    slotBox.addEventListener("change", function (e) { pickedSlot = e.target.value; err.hidden = true; });
+    prevBtn.addEventListener("click", function () { view.setMonth(view.getMonth() - 1); render(); });
+    nextBtn.addEventListener("click", function () { view.setMonth(view.getMonth() + 1); render(); });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!picked || !pickedSlot) { err.hidden = false; return; }
+      var fd = new FormData(form);
+      var msg = "Hi! I'd like to book a visit from your website.\n" +
+        "Visit: " + fd.get("visit") + "\n" +
+        "Date: " + nice(picked) + "\n" +
+        "Time: " + pickedSlot +
+        (fd.get("name") ? "\nName: " + fd.get("name") : "") +
+        (fd.get("area") ? "\nArea: " + fd.get("area") : "");
+      window.open(waLink(msg), "_blank", "noopener");
+    });
+
+    render();
+  })();
 })();

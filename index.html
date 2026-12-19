@@ -65,6 +65,7 @@
     <nav class="nav-links">
       <a href="#packages">Packages</a>
       <a href="#estimate">Get a price</a>
+      <a href="#book">Book a visit</a>
       <a href="#story">Our story</a>
     </nav>
     <a class="btn btn-wa btn-sm" data-wa="Hi! I'd like to ask about roof waterproofing." target="_blank" rel="noopener">WhatsApp us</a>
@@ -82,7 +83,7 @@
         <p class="lead">Roof Shield seals and waterproofs the roofs of villas and townhouses across Dubai, and fixes roof leaks for good. Clear per-meter pricing, honest advice, and a price estimate in 30 seconds.</p>
         <div class="hero-cta">
           <a href="#estimate" class="btn btn-primary">Get my price</a>
-          <a class="btn btn-ghost" data-wa="Hi! I'd like a roof inspection." target="_blank" rel="noopener">Book a free inspection</a>
+          <a class="btn btn-ghost" href="#book">Book a free inspection</a>
         </div>
         <ul class="trust">
           <li>From <strong data-price-min>115</strong> AED/m²</li>
@@ -176,6 +177,57 @@
         </div>
         <p class="fineprint">Estimate only. Final price confirmed after a free on-site inspection. Higher roofs (G+3 and above) may need extra access equipment.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" class="section">
+    <div class="wrap">
+      <p class="eyebrow center">Book a visit</p>
+      <h2 class="center">Pick a day for your roof inspection.</h2>
+      <p class="sub center">We visit on Fridays, Saturdays and Sundays. Choose a free slot and we'll confirm on WhatsApp.</p>
+
+      <div class="booking-embed" id="booking-embed" hidden></div>
+
+      <form class="booking" id="booking" novalidate>
+        <fieldset>
+          <legend><span class="step">1</span> What do you need?</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="visit" value="Free roof inspection" checked><span>🔍 Free roof inspection</span></label>
+            <label class="opt"><input type="radio" name="visit" value="Start date for the work"><span>🛠️ Start date for the work</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">2</span> Choose a day</legend>
+          <div class="cal">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">‹</button>
+              <strong id="cal-title"></strong>
+              <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">›</button>
+            </div>
+            <div class="cal-grid cal-dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+            <div class="cal-grid" id="cal-days" role="group" aria-label="Available days"></div>
+          </div>
+        </fieldset>
+
+        <fieldset id="slot-step" hidden>
+          <legend><span class="step">3</span> Choose a time</legend>
+          <div class="options slots" id="slot-options"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step" id="details-step">3</span> Your details</legend>
+          <div class="fields">
+            <label>Name<input type="text" name="name" autocomplete="name" placeholder="Your name"></label>
+            <label>Community / area<input type="text" name="area" placeholder="e.g. Arabian Ranches 2"></label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-wa btn-block">Request this slot on WhatsApp</button>
+        <p class="form-error" id="booking-error" role="alert" hidden>Please pick a day and a time.</p>
+        <p class="fineprint">Your slot is held once we confirm it on WhatsApp.</p>
+      </form>
     </div>
   </section>
 
