@@ -141,8 +141,17 @@
         }
         embed.hidden = mode !== "calendar";
         form.hidden = mode !== "whatsapp";
-        (mode === "calendar" ? embed : form).scrollIntoView({ behavior: "smooth", block: "start" });
+        sizePanels();
       });
+      // Keep both options the same height so switching doesn't move the page.
+      var formH = 0;
+      function sizePanels() {
+        if (!form.hidden) formH = form.offsetHeight;
+        if (!formH) { form.hidden = false; formH = form.offsetHeight; form.hidden = true; }
+        var f = embed.querySelector("iframe");
+        if (f) f.style.height = Math.max(formH - 44, 640) + "px";
+      }
+      window.addEventListener("resize", function () { formH = 0; sizePanels(); });
     }
 
     var MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
