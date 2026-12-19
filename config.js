@@ -17,6 +17,7 @@ window.SITE = {
   packages: [
     {
       id: "basic",
+      warranty: 5,          // years
       name: "Seal",
       price: 115,
       blurb: "Reliable seal for roofs in good condition.",
@@ -28,6 +29,7 @@ window.SITE = {
     },
     {
       id: "mid",
+      warranty: 10,          // years
       name: "Guard",
       price: 225,
       blurb: "Our most chosen package for Dubai villas.",
@@ -41,6 +43,7 @@ window.SITE = {
     },
     {
       id: "top",
+      warranty: 20,          // years
       name: "Fortress",
       price: 425,
       blurb: "Full system for older or leaking roofs.",
@@ -53,15 +56,8 @@ window.SITE = {
     }
   ],
 
-  // Estimator roof size ranges, in square meters.
-  // min/max are used to show a price range. min: 0 shows "up to", max: null shows "from".
-  areaRanges: [
-    { label: "Under 50 m²",   min: 0,   max: 50 },
-    { label: "50 – 100 m²",   min: 50,  max: 100 },
-    { label: "100 – 150 m²",  min: 100, max: 150 },
-    { label: "150 – 200 m²",  min: 150, max: 200 },
-    { label: "Over 200 m²",   min: 200, max: null }
-  ],
+  // Estimator roof size slider, in square meters.
+  area: { min: 50, max: 500, step: 5, start: 120 },
 
   // Booking calendar ("Book a visit" section).
   // Edgar controls the dates here. Only the days listed in "days" can be booked.

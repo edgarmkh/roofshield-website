@@ -41,15 +41,17 @@
     cards.appendChild(card);
   });
 
-  // ---- Area options ----
-  var areaBox = document.getElementById("area-options");
-  S.areaRanges.forEach(function (r, i) {
-    var lab = document.createElement("label");
-    lab.className = "opt";
-    lab.innerHTML = '<input type="radio" name="area" value="' + i + '"' + (i === 0 ? " required" : "") + "><span></span>";
-    lab.querySelector("span").textContent = r.label;
-    areaBox.appendChild(lab);
-  });
+  // ---- Roof area slider ----
+  var areaInput = document.getElementById("area");
+  var areaOut = document.getElementById("area-value");
+  areaInput.min = S.area.min; areaInput.max = S.area.max; areaInput.step = S.area.step; areaInput.value = S.area.start;
+  function showArea() {
+    areaOut.textContent = areaInput.value + " m²";
+    var pct = (areaInput.value - S.area.min) / (S.area.max - S.area.min) * 100;
+    areaInput.style.setProperty("--fill", pct + "%");
+  }
+  areaInput.addEventListener("input", showArea);
+  showArea();
 
   // ---- Estimator ----
   var form = document.getElementById("estimator");
@@ -57,23 +59,15 @@
   var err = document.getElementById("form-error");
   var timerId = null;
 
-  function priceText(rate, r, factor) {
-    var lo = r.min * rate * factor;
-    if (r.max === null) return "from " + aed(lo);
-    if (!r.min) return "up to " + aed(r.max * rate * factor);
-    return aed(lo) + " – " + aed(r.max * rate * factor).replace("AED ", "");
-  }
-
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var fd = new FormData(form);
-    var type = fd.get("type"), floors = fd.get("floors"), areaIdx = fd.get("area");
-    if (!type || !floors || areaIdx === null) { err.hidden = false; return; }
+    var type = fd.get("type"), floors = fd.get("floors"), area = +fd.get("area");
+    if (!type || !floors) { err.hidden = false; return; }
     err.hidden = true;
 
-    var r = S.areaRanges[+areaIdx];
     var off = 1 - S.offer.discountPercent / 100;
-    document.getElementById("result-summary").textContent = type + " · " + floors + " · " + r.label;
+    document.getElementById("result-summary").textContent = type + " · " + floors + " · " + area + " m²";
 
     var grid = document.getElementById("result-grid");
     grid.innerHTML = "";
@@ -81,14 +75,16 @@
     S.packages.forEach(function (p) {
       var q = document.createElement("div");
       q.className = "quote" + (p.popular ? " popular" : "");
-      q.innerHTML = '<div class="q-name"></div><div class="q-rate"></div><div class="q-was"></div><div class="q-now"></div><div class="q-save"></div>';
+      q.innerHTML = '<div class="q-name"></div><div class="q-warranty"></div><div class="q-rate"></div><div class="q-was"></div><div class="q-now"></div><div class="q-save"></div>';
+      var full = area * p.price;
       q.querySelector(".q-name").textContent = p.name;
-      q.querySelector(".q-rate").textContent = p.price + " AED/m²";
-      q.querySelector(".q-was").textContent = priceText(p.price, r, 1);
-      q.querySelector(".q-now").textContent = priceText(p.price, r, off);
+      q.querySelector(".q-warranty").textContent = p.warranty + "-year warranty";
+      q.querySelector(".q-rate").textContent = p.price + " AED/m² × " + area + " m²";
+      q.querySelector(".q-was").textContent = aed(full);
+      q.querySelector(".q-now").textContent = aed(full * off);
       q.querySelector(".q-save").textContent = "with " + S.offer.discountPercent + "% off";
       grid.appendChild(q);
-      lines.push("• " + p.name + " (" + p.price + " AED/m²): " + priceText(p.price, r, 1));
+      lines.push("• " + p.name + " (" + p.warranty + "-year warranty): " + aed(full));
     });
 
     // Discount code + countdown
@@ -109,11 +105,11 @@
 
     var msg =
       "Hi! I used the estimator on your website.\n" +
-      "Home: " + type + "\nFloors: " + floors + "\nRoof area: " + r.label + "\n\n" +
+      "Home: " + type + "\nFloors: " + floors + "\nRoof area: " + area + " m²\n\n" +
       "Estimate:\n" + lines.join("\n") + "\n\n" +
       "Discount code: " + code + " (" + S.offer.discountPercent + "% off). I'd like to book an inspection.";
     document.getElementById("wa-quote").href = waLink(msg);
-    document.getElementById("call-quote").href = "tel:+" + S.whatsappNumber;
+    window.ROOF_OFFER = { code: code, deadline: deadline, summary: type + ", " + floors + ", " + area + " m²" };
 
     result.hidden = false;
     result.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -253,6 +249,9 @@
         (fd.get("ladder") ? "\nLadder to roof: " + fd.get("ladder") : "") +
         (locLink ? "\nLocation: " + locLink : "") +
         (fd.get("notes") ? "\nNotes: " + fd.get("notes") : "");
+      var o = window.ROOF_OFFER;
+      if (o) msg += "\nEstimate: " + o.summary;
+      if (o && Date.now() < o.deadline) msg += "\nDiscount code: " + o.code + " (" + S.offer.discountPercent + "% off)";
       window.open(waLink(msg), "_blank", "noopener");
     });
 

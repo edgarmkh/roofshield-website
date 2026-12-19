@@ -152,12 +152,16 @@
 
         <fieldset>
           <legend><span class="step">3</span> Approximate roof area</legend>
-          <div class="options" id="area-options"><!-- filled by script.js --></div>
-          <p class="hint">Not sure? A typical 3–4 bedroom townhouse roof is about 80–120 m², and a 5-bedroom villa about 150–250 m².</p>
+          <div class="area">
+            <output class="area-value" id="area-value" for="area">120 m²</output>
+            <input type="range" id="area" name="area" min="50" max="500" step="5" value="120" aria-describedby="area-hint">
+            <div class="area-scale" aria-hidden="true"><span>50 m²</span><span>500 m²</span></div>
+          </div>
+          <p class="hint" id="area-hint">Not sure? A typical 3–4 bedroom townhouse roof is about 80–120 m², and a 5-bedroom villa about 150–250 m².</p>
         </fieldset>
 
         <button type="submit" class="btn btn-primary btn-block">Show my prices</button>
-        <p class="form-error" id="form-error" role="alert" hidden>Please answer all three questions.</p>
+        <p class="form-error" id="form-error" role="alert" hidden>Please choose your type of home and number of floors.</p>
       </form>
 
       <div class="result" id="result" hidden aria-live="polite">
@@ -168,15 +172,15 @@
         <div class="offer" id="offer">
           <div class="offer-badge"><span data-offer-pct>15</span>% OFF</div>
           <div class="offer-copy">
-            <strong>Message us within <span data-offer-min>15</span> minutes and get <span data-offer-pct>15</span>% off</strong>
-            <p>Valid when you confirm your booking on this chat. Your discount code is <code id="offer-code">----</code>.</p>
+            <strong>Book your free inspection within <span data-offer-min>15</span> minutes and get <span data-offer-pct>15</span>% off the final price</strong>
+            <p>Your discount code is <code id="offer-code">----</code>. Mention it when you book (WhatsApp bookings include it automatically).</p>
           </div>
           <div class="offer-timer" id="offer-timer" aria-label="Time left">15:00</div>
         </div>
 
         <div class="result-cta">
-          <a class="btn btn-wa btn-lg" id="wa-quote" target="_blank" rel="noopener">Claim my discount on WhatsApp</a>
-          <a class="btn btn-ghost" id="call-quote">Call us</a>
+          <a class="btn btn-primary btn-lg" href="#book" id="book-quote">Book my free inspection</a>
+          <a class="btn btn-wa" id="wa-quote" target="_blank" rel="noopener">Send my estimate on WhatsApp</a>
         </div>
         <p class="fineprint">Estimate only. Final price confirmed after a free on-site inspection. Higher roofs (G+3 and above) may need extra access equipment.</p>
       </div>
@@ -187,7 +191,7 @@
   <section id="book" class="section">
     <div class="wrap">
       <p class="eyebrow center">Book a visit</p>
-      <h2 class="center">Pick a day for your roof inspection.</h2>
+      <h2 class="center">Pick a day for your <span class="hl">free</span> roof inspection.</h2>
       <p class="sub center">We visit on Fridays, Saturdays and Sundays. How would you like to book?</p>
 
       <div class="book-choice" id="book-choice" role="group" aria-label="How would you like to book?">

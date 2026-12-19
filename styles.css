@@ -90,6 +90,17 @@ legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; display: fle
 .hint { color: var(--muted); font-size: .9rem; margin: 10px 0 0; }
 .form-error { color: #C0392B; font-weight: 600; text-align: center; margin: 12px 0 0; }
 
+/* Roof area slider */
+.area { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 16px 18px 10px; }
+.area-value { display: block; text-align: center; font-family: var(--font-head); font-size: 2rem; font-weight: 800; color: var(--brand); line-height: 1.1; margin-bottom: 8px; }
+#area { -webkit-appearance: none; appearance: none; width: 100%; height: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--brand-2) var(--fill, 15%), var(--line) var(--fill, 15%)); outline: none; margin: 10px 0; }
+#area::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(11,59,92,.35); cursor: pointer; }
+#area::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(11,59,92,.35); cursor: pointer; }
+#area:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--brand); }
+.area-scale { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; }
+.quote .q-warranty { color: var(--brand-2); font-weight: 700; font-size: .9rem; }
+.hl { color: var(--accent); background: var(--brand); padding: 0 .25em; border-radius: 8px; }
+
 /* Result */
 .result { max-width: 900px; margin: 34px auto 0; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); padding: 30px; animation: pop .35s ease; }
 @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
