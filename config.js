@@ -8,9 +8,9 @@ window.SITE = {
   companyName: "Roof Shield",
   tagline: "Roof waterproofing for villas & townhouses",
 
-  // Contact (pending: real number). Use international format, digits only.
-  whatsappNumber: "971557567003",         // swap for branded number later
-  phoneDisplay: "+971 55 756 7003",
+  // Contact. Use international format, digits only.
+  whatsappNumber: "971526744353",
+  phoneDisplay: "+971 52 674 4353",
   email: "hello@roofshield.ae",
 
   // Packages (names chosen; features/warranty are draft copy). Price is AED per square meter.
